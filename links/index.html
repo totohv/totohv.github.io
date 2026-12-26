@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101010">
+<title>Totó, fotos y links</title>
+<meta name="description" content="Las fotos de Tomás Hernández, Toto, por tema: naturaleza, astrofotografía, autos, viajes, música, deporte, coberturas y retrato.">
+<base href="../">
+<link rel="canonical" href="https://totohv.github.io/links/">
+<meta property="og:title" content="Totó, fotos y links"><meta property="og:url" content="https://totohv.github.io/links/"><meta property="og:image" content="https://totohv.github.io/compartir.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Semi+Condensed:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:#101010;-webkit-text-size-adjust:100%}
+body{font:500 18px/1.35 "Sofia Sans Semi Condensed","Arial Narrow",sans-serif;color:#f4f2ee;max-width:560px;margin:auto;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #ffb52e;outline-offset:-3px}
+#foto{display:block;position:relative;height:min(52svh,440px);background:#1a1a1a}
+#foto canvas{width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}#foto canvas.lista{opacity:1}
+#foto::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 45%,#101010)}
+h1{position:relative;z-index:1;margin-top:-58px;padding:0 20px;font-size:52px;line-height:1;font-weight:700;letter-spacing:-.02em}
+.linea{padding:6px 20px 22px}
+.todo,.fin a{display:flex;align-items:center;min-height:58px;padding:0 20px;font-size:21px;font-weight:600}
+.todo{margin:0 20px;background:#f4f2ee;color:#111;border-radius:3px;justify-content:center}
+#temas{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px 20px}
+#temas a{min-height:58px;display:flex;align-items:center;padding:0 16px;font-size:20px;font-weight:600;border-radius:3px}
+#temas a[href$=musica],#temas a[href$=coberturas]{box-shadow:inset 0 0 0 1px #444}
+.fin{padding-top:12px}.fin a+a{border-top:1px solid #333}
+@media(prefers-reduced-motion:reduce){#foto canvas{transition:none}}
+</style>
+</head>
+<body>
+<a id="foto" href="./" aria-label="Ver mis fotos"><canvas></canvas></a>
+<main>
+<h1>Totó</h1>
+<p class="linea">Tomás Hernández, fotografía</p>
+<a class="todo" href="./">Ver todas mis fotos</a>
+<nav id="temas" aria-label="Temas"></nav>
+<div class="fin"><a href="https://www.instagram.com/totohv_">Instagram @totohv_</a><a href="./#contacto">Escribime</a></div>
+</main>
+<script src="datos.js"></script>
+<script src="base.js"></script>
+<script>
+// cada visita abre con la foto de un tema distinto; tocarla lleva a ese tema
+const T=SITIO.temas,t=T[Math.random()*T.length|0];
+$('#temas').innerHTML=T.map(t=>`<a href="./#${t.id}" style="background:${t.fondo};color:${t.tinta}">${t.nombre}</a>`).join('');
+$('#foto').href='./#'+t.id;$('#foto').setAttribute('aria-label','Ver '+t.nombre);
+revelar(t.v.f).then(o=>{const c=$('#foto canvas');cubrir(c,o,...t.v.p.split(' ').map(Number));c.classList.add('lista')}).catch(()=>{});
+</script>
+</body>
+</html>
